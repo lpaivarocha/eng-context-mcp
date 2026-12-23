@@ -1,0 +1,33 @@
+schema_version: 1
+id: api-pagamentos
+name: "API de Pagamentos"
+type: api
+domain: "Financeiro"
+business_group: "cobranca-pj"
+owner: "squad-pagamentos"
+last_verified_at: "2026-12-15"
+
+business_summary: >
+  Recebe ordens de pagamento corporativas, valida saldo/limites e grava arquivos de remessa para o fechamento diario.
+
+tech:
+  stack: ["Node.js", "TypeScript", "OpenAPI"]
+  runtime: "Node 22"
+  build_tool: "npm"
+  repo_url: "https://git.example.internal/core/api-pagamentos"
+
+ci_cd:
+  provider: "github-actions"
+  pipeline_url: "https://ci.example.internal/core/api-pagamentos"
+  quality:
+    sonarqube_enabled: true
+    sonarqube_url: "https://sonar.example.internal/dashboard?id=api-pagamentos"
+
+shared_resources:
+  servers: ["srv-api-prod-01"]
+  databases: ["db-legacy-core"]
+  folders: ["/mnt/exports/daily"]
+
+critical_notes:
+  - "Alteracoes de contrato OpenAPI exigem aviso previo de 15 dias para integradores."
+

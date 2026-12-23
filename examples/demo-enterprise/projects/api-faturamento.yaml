@@ -1,0 +1,33 @@
+schema_version: 1
+id: api-faturamento
+name: "API de Faturamento"
+type: api
+domain: "Financeiro"
+business_group: "cobranca-pj"
+owner: "squad-faturamento"
+last_verified_at: "2026-12-18"
+
+business_summary: >
+  Expoe endpoints REST para emissao, consulta e recalculo de faturas empresariais.
+
+tech:
+  stack: ["Java 17", "Spring Boot", "OpenAPI"]
+  runtime: "Java 17"
+  build_tool: "Maven 3.9"
+  repo_url: "https://git.example.internal/core/api-faturamento"
+
+ci_cd:
+  provider: "github-actions"
+  pipeline_url: "https://ci.example.internal/core/api-faturamento"
+  quality:
+    sonarqube_enabled: true
+    sonarqube_url: "https://sonar.example.internal/dashboard?id=api-faturamento"
+
+shared_resources:
+  servers: ["srv-api-prod-01"]
+  databases: ["db-billing"]
+  folders: []
+
+critical_notes:
+  - "Testes de regressao de tarifa devem ser validados contra o motor do legado-contratos."
+

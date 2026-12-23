@@ -1,0 +1,12 @@
+schema_version: 1
+id: inc-2026-014
+title: "Timeout no batch-fechamento-01 apos alto volume mensal"
+systems: ["batch-fechamento-01", "legado-contratos"]
+symptoms:
+  - "Control-M exit code 137"
+  - "Lock na tabela TBL_MOVIMENTOS"
+root_cause: "Concorrencia com job de limpeza executando na mesma janela do db-legacy-core."
+resolution: "Reexecutar a partir do step 3 apos confirmar liberacao do lock."
+prevention: "Validar janela do Control-M antes de qualquer MEP que altere horario de batch."
+recorded_at: "2026-11-10"
+

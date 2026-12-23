@@ -1,0 +1,18 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-test/
+coverage/
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+
+# AI SDD Flow local works (non-versioned)
+.ai-works/
