@@ -251,9 +251,3 @@ Objetivo: **eliminar a fricção de cadastro e manutenção** de repositórios v
 - [ ] Suporte futuro ao padrão descentralizado (`catalog-info.yaml` na raiz de cada repo, estilo Backstage).
 
 ---
-
-## 8. Prompt Pronto para Iniciar no Novo Repositório
-
-Ao abrir o novo repositório `eng-context-mcp` em um chat limpo, salve este arquivo em `docs/blueprint.md` e envie:
-
-> Leia `docs/blueprint.md` e vamos iniciar o projeto `eng-context-mcp` seguindo o fluxo SDD (`sdd-init` seguido de `sdd-spec` / `sdd-plan` para a Fase 1 — MVP). Mantenha o escopo enxuto, zero dependências desnecessárias (Artifactory-friendly) e foco em testes de contrato MCP reais.
