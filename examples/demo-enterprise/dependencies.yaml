@@ -1,0 +1,24 @@
+schema_version: 1
+dependencies:
+  - from: api-pagamentos
+    to: batch-fechamento-01
+    relation: generates_file
+    kind: hard
+
+  - from: batch-fechamento-01
+    to: api-faturamento
+    relation: updates_table
+    kind: hard
+
+  - from: batch-fechamento-01
+    to: batch-relatorio-risco
+    relation: must_run_before
+    kind: implicit
+    reason: "A pasta /mnt/exports/daily precisa estar atualizada antes das 04h00."
+
+  - from: legado-contratos
+    to: api-faturamento
+    relation: co_changed_with
+    kind: implicit
+    reason: "Regra de calculo replicada nos dois sistemas; quase toda alteracao em um exige ajuste no outro."
+

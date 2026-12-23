@@ -1,0 +1,32 @@
+schema_version: 1
+id: batch-relatorio-risco
+name: "Batch Relatorio de Risco"
+type: batch
+domain: "Risco"
+business_group: "regulatorio"
+owner: "squad-risco"
+last_verified_at: "2026-11-30"
+
+business_summary: >
+  Consome arquivos consolidados de fechamento para gerar demonstrativos regulatorios diarios de exposicao.
+
+tech:
+  stack: ["Java 17", "Control-M"]
+  runtime: "Java 17"
+  build_tool: "Maven 3.9"
+  repo_url: "https://git.example.internal/risco/batch-relatorio-risco"
+
+ci_cd:
+  provider: "azure-pipelines"
+  pipeline_url: "https://dev.azure.example/risco/_build?definitionId=77"
+  quality:
+    sonarqube_enabled: false
+
+shared_resources:
+  servers: ["srv-batch-prod-02"]
+  databases: []
+  folders: ["/mnt/exports/daily"]
+
+critical_notes:
+  - "Dispara automaticamente as 04h05 no Control-M; falha se o arquivo diario estiver incompleto."
+

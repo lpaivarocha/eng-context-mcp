@@ -1,0 +1,12 @@
+schema_version: 1
+id: inc-2026-021
+title: "Divergencia de tarifa entre legado-contratos e api-faturamento"
+systems: ["legado-contratos", "api-faturamento"]
+symptoms:
+  - "HTTP 422 ao confirmar fatura"
+  - "Diferenca de centavos no fechamento mensal"
+root_cause: "Regra de arredondamento alterada na api-faturamento sem atualizar o legado-contratos."
+resolution: "Sincronizar tabela de arredondamento no legado-contratos e reprocessar lote divergente."
+prevention: "Executar pre-mep-impact-check para verificar dependencias co_changed_with antes de deploy."
+recorded_at: "2026-12-01"
+

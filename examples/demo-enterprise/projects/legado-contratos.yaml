@@ -1,0 +1,33 @@
+schema_version: 1
+id: legado-contratos
+name: "Sistema Legado de Contratos"
+type: legacy
+domain: "Financeiro"
+business_group: "cobranca-pj"
+owner: "squad-legado-core"
+last_verified_at: "2026-04-15"
+
+business_summary: >
+  Mantem cadastro mestre de contratos corporativos e motor historico de calculo de tarifas.
+
+tech:
+  stack: ["Java 11", "SOAP", "Control-M"]
+  runtime: "Java 11"
+  build_tool: "Maven 3.6"
+  repo_url: "https://git.example.internal/legado/legado-contratos"
+
+ci_cd:
+  provider: "jenkins"
+  pipeline_url: "https://jenkins.example.internal/job/legado-contratos"
+  quality:
+    sonarqube_enabled: true
+    sonarqube_url: "https://sonar.example.internal/dashboard?id=legado-contratos"
+
+shared_resources:
+  servers: ["srv-legacy-prod-01"]
+  databases: ["db-legacy-core"]
+  folders: []
+
+critical_notes:
+  - "Regra de calculo de tarifas e replicada na api-faturamento; alinhar MEPs em conjunto."
+

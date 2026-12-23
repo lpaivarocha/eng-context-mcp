@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "eng-context-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/dist/index.js",
+        "--knowledge-dir",
+        "${workspaceFolder}/examples/demo-enterprise"
+      ]
+    }
+  }
+}
+
