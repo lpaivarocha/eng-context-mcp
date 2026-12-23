@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { runInitCli } from "./cli/init.js";
 import { KnowledgeValidationError, loadKnowledgeDir } from "./core/loader.js";
 import { createMcpServer } from "./mcp/server.js";
 
@@ -17,10 +18,22 @@ function parseKnowledgeDirArg(argv: string[]): string | null {
 }
 
 async function main(): Promise<void> {
-  const knowledgeDir = parseKnowledgeDirArg(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  if (args[0] === "init") {
+    const result = runInitCli(args.slice(1));
+    if (result.stdout) {
+      process.stdout.write(`${result.stdout}\n`);
+    }
+    if (result.stderr) {
+      process.stderr.write(`${result.stderr}\n`);
+    }
+    process.exit(result.exitCode);
+  }
+
+  const knowledgeDir = parseKnowledgeDirArg(args);
   if (!knowledgeDir) {
     console.error(
-      "Usage: eng-context-mcp --knowledge-dir <path-to-knowledge-repo>",
+      "Usage:\n  eng-context-mcp --knowledge-dir <path-to-knowledge-repo>\n  eng-context-mcp init <target-dir> [--with-demo] [--force]",
     );
     process.exit(1);
   }

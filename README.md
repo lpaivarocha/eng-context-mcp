@@ -20,6 +20,22 @@ npm run validate -- examples/demo-enterprise
 
 *(No Windows PowerShell com restrição de ExecutionPolicy, use `npm.cmd` no lugar de `npm`.)*
 
+### Inicializando um novo `knowledge-repo` (`init`)
+```bash
+# Estrutura mínima válida (com README + workflow de CI)
+node dist/cli/init.js ./meu-knowledge-repo
+# ou via npm script / binários:
+npm run init -- ./meu-knowledge-repo
+npx eng-context-mcp init ./meu-knowledge-repo
+npx eng-context-init ./meu-knowledge-repo
+
+# Com o dataset completo de demonstração (demo-enterprise):
+node dist/cli/init.js ./meu-knowledge-repo --with-demo
+
+# Para sobrescrever arquivos já existentes explicitamente:
+node dist/cli/init.js ./meu-knowledge-repo --force
+```
+
 ### Validando um repositório de conhecimento no CI
 ```bash
 node dist/cli/validate.js <caminho-do-knowledge-repo>

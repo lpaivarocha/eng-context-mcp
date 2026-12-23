@@ -6,13 +6,22 @@
   "main": "dist/index.js",
   "bin": {
     "eng-context-mcp": "dist/index.js",
+    "eng-context-init": "dist/cli/init.js",
     "eng-context-validate": "dist/cli/validate.js"
   },
+  "files": [
+    "dist",
+    "examples/demo-enterprise",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:test": "tsc -p tsconfig.test.json",
     "test": "tsc -p tsconfig.test.json && node --test dist-test/tests",
     "start": "node dist/index.js",
+    "init": "node dist/cli/init.js",
     "validate": "node dist/cli/validate.js"
   },
   "keywords": [

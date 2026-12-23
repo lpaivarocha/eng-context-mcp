@@ -11,12 +11,12 @@ eng-context-mcp/
 ├── src/
 │   ├── core/                  # schemas, loader (+ freshness), graph (+ Mermaid), incidents, skills
 │   ├── mcp/                   # server factory + 5 resources, 4 tools, 4 prompts
-│   ├── cli/                   # validate.ts (CI validator)
-│   └── index.ts               # Entrypoint MCP stdio (--knowledge-dir)
+│   ├── cli/                   # init.ts (scaffolder) e validate.ts (CI validator)
+│   └── index.ts               # Entrypoint MCP stdio (--knowledge-dir) e subcomando init
 ├── tests/
 │   ├── core/                  # Testes unitários do Core Engine
 │   ├── mcp/                   # Testes de contrato MCP reais via InMemoryTransport
-│   └── cli/                   # Testes de integração da CLI validate
+│   └── cli/                   # Testes de integração das CLIs init e validate
 ├── examples/demo-enterprise/  # Dataset fictício realista (5 projetos, 4 deps, 2 incidentes, 4 skills)
 ├── skills/catalog-repository/ # Skill GitOps de catalogação de repositórios
 ├── .vscode/mcp.json.example   # Configuração pronta para VS Code / Copilot
@@ -24,8 +24,9 @@ eng-context-mcp/
 ```
 
 ## Key Entrypoints
-- `src/index.ts` → `dist/index.js` — Entrypoint MCP `stdio` (`--knowledge-dir <path>`).
+- `src/index.ts` → `dist/index.js` — Entrypoint MCP `stdio` (`--knowledge-dir <path>`) e roteador de `init`.
 - `src/mcp/server.ts` — Fábrica `createMcpServer(kb, options)` agnóstica de transporte.
+- `src/cli/init.ts` → `dist/cli/init.js` — CLI `init` para gerar novo `knowledge-repo` (`--with-demo`, `--force`).
 - `src/cli/validate.ts` → `dist/cli/validate.js` — CLI de validação para CI.
 
 ## Core Modules
@@ -39,6 +40,7 @@ eng-context-mcp/
 - **Build:** `npm.cmd run build`
 - **Scoped Test:** `npm.cmd run build:test` seguido de `node --test dist-test/tests/<area>/<file>.test.js`
 - **Full Test:** `npm.cmd test`
+- **Init:** `npm.cmd run init -- <target-dir> [--with-demo] [--force]`
 - **Validate:** `npm.cmd run validate -- examples/demo-enterprise`
 
 ## Known Hotspots / Gotchas
