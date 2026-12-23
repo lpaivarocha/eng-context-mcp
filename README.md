@@ -49,8 +49,75 @@ npx eng-context-validate examples/demo-enterprise
 node dist/index.js --knowledge-dir examples/demo-enterprise
 ```
 
-### Integração no VS Code / GitHub Copilot
-Copie [.vscode/mcp.json.example](.vscode/mcp.json.example) para `.vscode/mcp.json` e ajuste o caminho de `--knowledge-dir` para o seu clone local de conhecimento.
+## Como Configurar nos Clientes MCP (Copilot, Antigravity e Claude)
+
+Antes de configurar qualquer cliente, rode `npm install && npm run build` no clone local do `eng-context-mcp` para gerar `dist/index.js`.
+
+### 1. VS Code / GitHub Copilot (`.vscode/mcp.json` — chave `"servers"`)
+Para testar rapidamente **com o próprio repositório `eng-context-mcp` aberto**, copie [.vscode/mcp.json.example](.vscode/mcp.json.example) para `.vscode/mcp.json` (usa `${workspaceFolder}`):
+
+```json
+{
+  "servers": {
+    "eng-context-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/dist/index.js",
+        "--knowledge-dir",
+        "${workspaceFolder}/examples/demo-enterprise"
+      ]
+    }
+  }
+}
+```
+
+> **Atenção (`${workspaceFolder}` vs. caminho absoluto):** no VS Code, `${workspaceFolder}` sempre aponta para a pasta aberta na janela atual. Se você abrir **outro projeto** (ex.: uma API ou frontend), `${workspaceFolder}/dist/index.js` não existirá lá dentro.
+>
+> **Para uso real em qualquer projeto:** use **caminhos absolutos fixos** para o `eng-context-mcp` e para o seu `knowledge-repo` na **configuração global de usuário do VS Code** (`Command Palette` → `MCP: Open User Configuration`). Assim o servidor fica disponível automaticamente em qualquer repositório que você abrir, sem precisar copiar `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "eng-context-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/caminho/absoluto/eng-context-mcp/dist/index.js",
+        "--knowledge-dir",
+        "/caminho/absoluto/meu-knowledge-repo"
+      ]
+    }
+  }
+}
+```
+
+*(No Windows, use barras normais, ex.: `"C:/projetos/eng-context-mcp/dist/index.js"`.)*
+
+### 2. Antigravity (`~/.gemini/antigravity/mcp_config.json` — chave `"mcpServers"`)
+Abra o menu **MCP Servers** ou edite `~/.gemini/antigravity/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "eng-context-mcp": {
+      "command": "node",
+      "args": [
+        "/caminho/absoluto/eng-context-mcp/dist/index.js",
+        "--knowledge-dir",
+        "/caminho/absoluto/meu-knowledge-repo"
+      ]
+    }
+  }
+}
+```
+
+### 3. Claude Desktop & Claude Code
+- **Claude Desktop (`claude_desktop_config.json`):** utilize o mesmo bloco `"mcpServers"` exibido acima para o Antigravity.
+- **Claude Code (CLI):**
+  ```bash
+  claude mcp add eng-context-mcp -- node /caminho/absoluto/eng-context-mcp/dist/index.js --knowledge-dir /caminho/absoluto/meu-knowledge-repo
+  ```
 
 ## Superfície MCP
 - **Resources:** `eng://catalog/projects`, `eng://projects/{id}`, `eng://dependencies/graph`, `eng://skills/catalog`, `eng://schemas/{type}`
